@@ -1,11 +1,56 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Laser Strike Arena</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>LASER STRIKE ARENA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
 </head>
-<body style="background:#080d1c;color:white;text-align:center;font-family:Arial">
-  <h1>LASER STRIKE ARENA</h1>
-  <p>Game loading...</p>
+<body>
+<video id="camera" autoplay playsinline muted></video>
+<div id="game"></div>
+<div id="vignette"></div>
+
+<section id="menu" class="screen">
+  <div class="brand">LASER <span>STRIKE</span><small>ARENA</small></div>
+  <p class="sub">REAL-WORLD COMBAT SIMULATION</p>
+  <button id="soloBtn" class="primary">SOLO PRACTICE</button>
+  <div class="roomrow">
+    <input id="roomInput" maxlength="8" placeholder="ROOM CODE" autocomplete="off">
+    <button id="joinBtn">JOIN ROOM</button>
+  </div>
+  <p class="hint">Camera access is required. Multiplayer needs the included server to be deployed.</p>
+  <p id="menuError" class="error"></p>
+</section>
+
+<div id="hud" class="hidden">
+  <header>
+    <div class="stat"><small>HEALTH</small><b id="health">100</b></div>
+    <div class="stat score"><small>SCORE</small><b id="score">0000</b></div>
+    <div class="stat"><small>MODE</small><b id="mode">SOLO</b></div>
+  </header>
+  <div id="crosshair"><i></i><b></b></div>
+  <div id="wave">WAVE 01 <span>•</span> HOSTILES DETECTED</div>
+  <div id="enemyInfo" class="hidden"><span id="enemyName">SCOUT BOT</span><div class="bar"><i id="enemyHealth"></i></div></div>
+  <div id="toast"></div>
+  <div class="controls">
+    <button id="shieldBtn" class="control shield">SHIELD <small>HOLD</small></button>
+    <button id="fireBtn" class="control fire">FIRE <small>LASER</small></button>
+  </div>
+  <footer><span id="status">CAMERA INITIALIZING</span><span id="roomStatus"></span></footer>
+</div>
+
+<div id="endPanel" class="screen hidden">
+  <div class="brand smallbrand">ARENA <span>REPORT</span></div>
+  <h2>MISSION COMPLETE</h2>
+  <p>Final score: <b id="finalScore">0</b></p>
+  <button id="againBtn" class="primary">PLAY AGAIN</button>
+  <button id="menuBtn">MAIN MENU</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<script src="game.js"></script>
 </body>
 </html>
