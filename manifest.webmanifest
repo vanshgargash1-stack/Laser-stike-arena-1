@@ -1,0 +1,9 @@
+{
+  "name": "Laser Strike Arena",
+  "short_name": "Laser Strike",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "orientation": "portrait"
+}
